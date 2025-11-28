@@ -1,0 +1,85 @@
+ #include <iostream>
+#include <cstdlib> // для system("cls") или system("clear")
+#include <limits>
+
+void clearConsole() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    int figureChoice;
+    int typeChoice;
+    int width, height;
+    char texture;
+
+    std::cout << "[ + ] Продолжение программы “Геометрические фигуры”\n";
+    std::cout << "[ 1 ] Линия\n";
+    std::cout << "[ 2 ] Квадрат\n";
+    std::cout << "[ 3 ] Прямоугольник\n";
+    std::cout << "[ + ] Выберите фигуру: ";
+    std::cin >> figureChoice;
+
+    if (figureChoice != 3) {
+        std::cout << "Данная программа поддерживает только прямоугольник.\n";
+        return 0;
+    }
+
+    // Очистка консоли
+    clearConsole();
+
+    // Заголовок выбранной фигуры
+    std::cout << "[ + ] Фигура: “Прямоугольник”\n";
+
+    // Выбор типа
+    std::cout << "[ 1 ] Заполненный\n";
+    std::cout << "[ 2 ] Пустой\n";
+    std::cout << "[ + ] Выберите тип: ";
+    std::cin >> typeChoice;
+
+    // Ввод ширины
+    std::cout << "[ + ] Ширина: ";
+    std::cin >> width;
+
+    // Ввод высоты
+    std::cout << "[ + ] Высота: ";
+    std::cin >> height;
+
+    // Ввод текстуры
+    std::cout << "[ + ] Текстура: ";
+    std::cin >> texture;
+
+    std::cout << "\n[ + ] Результат:\n";
+
+    // Отрисовка прямоугольника
+    for (int row = 0; row < height; ++row) {
+        for (int col = 0; col < width; ++col) {
+            // Верхняя и нижняя границы
+            if (row == 0 || row == height - 1) {
+                std::cout << texture << "   ";
+            }
+            // Левые и правые границы
+            else if (col == 0 || col == width - 1) {
+                std::cout << texture << "   ";
+            }
+            // Внутренние клетки
+            else {
+                if (typeChoice == 1) {
+                    // Заполненный
+                    std::cout << texture << "   ";
+                }
+                else {
+                    // Пустой
+                    std::cout << ".   ";
+                }
+            }
+        }
+        std::cout << "\n";
+    }
+
+    return 0;
+}
